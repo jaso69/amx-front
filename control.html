@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control AMX</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="control-header">
+        <button id="offBtn" class="off-btn" aria-label="Apagar sistema">
+            <svg class="power-icon-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M6.34 7.34a8 8 0 1 0 11.32 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+        </button>
+        <h1 class="control-title">Control AMX</h1>
+        <button id="configBtn" class="config-btn header-config" aria-label="Configuración del sistema">
+            <svg class="config-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                <path d="M19.4 13a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+        </button>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="video">Video</button>
+        <button class="tab" data-tab="audio">Audio</button>
+        <button class="tab" data-tab="iluminacion">Iluminación</button>
+        <button class="tab" data-tab="varios">Varios</button>
+    </nav>
+
+    <main class="tab-content">
+        <section class="tab-panel active" data-panel="video">
+            <div class="video-section">
+                <h2 class="section-title">Monitores Philips</h2>
+                <div class="device-grid">
+                    <div class="device-card" data-device="monitor" data-id="1">
+                        <div class="device-head">
+                            <span class="device-name">Monitor 1</span>
+                            <span class="led led-on" aria-label="Comunicación"></span>
+                        </div>
+                        <div class="device-actions">
+                            <button class="ctrl-btn on-btn" data-action="on">Encender</button>
+                            <button class="ctrl-btn off-btn" data-action="off">Apagar</button>
+                        </div>
+                        <div class="input-selector">
+                            <button class="input-btn active" data-input="hdmi">HDMI</button>
+                            <button class="input-btn" data-input="dp">DP</button>
+                            <button class="input-btn" data-input="dvi">DVI</button>
+                        </div>
+                    </div>
+                    <div class="device-card" data-device="monitor" data-id="2">
+                        <div class="device-head">
+                            <span class="device-name">Monitor 2</span>
+                            <span class="led led-on" aria-label="Comunicación"></span>
+                        </div>
+                        <div class="device-actions">
+                            <button class="ctrl-btn on-btn" data-action="on">Encender</button>
+                            <button class="ctrl-btn off-btn" data-action="off">Apagar</button>
+                        </div>
+                        <div class="input-selector">
+                            <button class="input-btn active" data-input="hdmi">HDMI</button>
+                            <button class="input-btn" data-input="dp">DP</button>
+                            <button class="input-btn" data-input="dvi">DVI</button>
+                        </div>
+                    </div>
+                    <div class="device-card" data-device="monitor" data-id="3">
+                        <div class="device-head">
+                            <span class="device-name">Monitor 3</span>
+                            <span class="led led-on" aria-label="Comunicación"></span>
+                        </div>
+                        <div class="device-actions">
+                            <button class="ctrl-btn on-btn" data-action="on">Encender</button>
+                            <button class="ctrl-btn off-btn" data-action="off">Apagar</button>
+                        </div>
+                        <div class="input-selector">
+                            <button class="input-btn active" data-input="hdmi">HDMI</button>
+                            <button class="input-btn" data-input="dp">DP</button>
+                            <button class="input-btn" data-input="dvi">DVI</button>
+                        </div>
+                    </div>
+                    <div class="device-card" data-device="monitor" data-id="4">
+                        <div class="device-head">
+                            <span class="device-name">Monitor 4</span>
+                            <span class="led led-on" aria-label="Comunicación"></span>
+                        </div>
+                        <div class="device-actions">
+                            <button class="ctrl-btn on-btn" data-action="on">Encender</button>
+                            <button class="ctrl-btn off-btn" data-action="off">Apagar</button>
+                        </div>
+                        <div class="input-selector">
+                            <button class="input-btn active" data-input="hdmi">HDMI</button>
+                            <button class="input-btn" data-input="dp">DP</button>
+                            <button class="input-btn" data-input="dvi">DVI</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sections-row">
+                <div class="video-section">
+                    <h2 class="section-title">Pantalla LED</h2>
+                    <div class="device-grid">
+                        <div class="device-card" data-device="led">
+                            <div class="device-head">
+                                <span class="device-name">Pantalla LED</span>
+                                <span class="led led-on" aria-label="Comunicación"></span>
+                            </div>
+                            <div class="device-actions">
+                                <button class="ctrl-btn on-btn" data-action="on">Encender</button>
+                                <button class="ctrl-btn off-btn" data-action="off">Apagar</button>
+                            </div>
+                            <div class="input-selector">
+                                <button class="input-btn active" data-input="hdmi">HDMI</button>
+                                <button class="input-btn" data-input="dp">DP</button>
+                                <button class="input-btn" data-input="dvi">DVI</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-section">
+                    <h2 class="section-title">Proyector NEC</h2>
+                    <div class="device-grid">
+                        <div class="device-card" data-device="projector">
+                            <div class="device-head">
+                                <span class="device-name">Proyector NEC</span>
+                                <span class="led led-on" aria-label="Comunicación"></span>
+                            </div>
+                            <div class="device-actions">
+                                <button class="ctrl-btn on-btn" data-action="on">Encender</button>
+                                <button class="ctrl-btn off-btn" data-action="off">Apagar</button>
+                            </div>
+                            <div class="input-selector">
+                                <button class="input-btn active" data-input="hdmi">HDMI</button>
+                                <button class="input-btn" data-input="dp">DP</button>
+                                <button class="input-btn" data-input="dvi">DVI</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-section">
+                    <h2 class="section-title">Tela de Proyección</h2>
+                    <div class="device-grid">
+                        <div class="device-card" data-device="screen">
+                            <div class="device-head">
+                                <span class="device-name">Tela de Proyección</span>
+                            </div>
+                            <div class="device-actions">
+                                <button class="ctrl-btn up-btn" data-action="up">
+                                    <svg class="arrow-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                                    Subir
+                                </button>
+                                <button class="ctrl-btn down-btn" data-action="down">
+                                    <svg class="arrow-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                                    Bajar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-section matrix-section">
+                <button class="matrix-btn" id="matrixBtn">
+                    <svg class="matrix-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                    </svg>
+                    Matriz de Video
+                </button>
+            </div>
+        </section>
+        <section class="tab-panel" data-panel="audio" hidden>
+            <p class="placeholder">Controles de Audio</p>
+        </section>
+        <section class="tab-panel" data-panel="iluminacion" hidden>
+            <p class="placeholder">Controles de Iluminación</p>
+        </section>
+        <section class="tab-panel" data-panel="varios" hidden>
+            <p class="placeholder">Controles Varios</p>
+        </section>
+    </main>
+
+    <div id="configPanel" class="config-panel" hidden>
+        <div class="config-header">
+            <h2>Configuración</h2>
+            <button id="configClose" class="config-close" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="config-body">
+            <label for="amxHost">IP del controlador AMX</label>
+            <input type="text" id="amxHost" placeholder="192.168.1.10" autocomplete="off">
+            <label for="amxPort">Puerto</label>
+            <input type="number" id="amxPort" placeholder="80" min="1" max="65535" autocomplete="off">
+            <button id="saveConfig" class="save-btn">Guardar</button>
+        </div>
+    </div>
+
+    <script src="js/control.js"></script>
+</body>
+</html>

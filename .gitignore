@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+
+# Artefactos de build
+dist/
+build/
+
+# Archivos generados / caché
+*.log
+*.tmp
+*.cache
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Configuración local de Command Code
+.commandcode/
+skills-lock.json

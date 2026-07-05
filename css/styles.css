@@ -1,0 +1,501 @@
+:root {
+    --bg: #0f1115;
+    --surface: #1a1d24;
+    --text: #e6e6e6;
+    --muted: #8a8f99;
+    --accent: #2b6cb0;
+    --accent-off: #c53030;
+    --border: #2d3139;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Cabecera de la página de control */
+.control-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.control-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.off-btn {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.off-btn:hover {
+    color: var(--accent-off);
+    transform: scale(1.08);
+}
+
+.off-btn:active {
+    transform: scale(0.95);
+}
+
+.power-icon-sm {
+    width: 26px;
+    height: 26px;
+}
+
+.header-config {
+    position: static;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+}
+
+.tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 14px 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab:hover {
+    color: var(--text);
+}
+
+.tab.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+
+/* Contenido de tabs */
+.tab-content {
+    padding: 24px;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.tab-panel {
+    animation: fadeIn 0.2s ease;
+}
+
+.placeholder {
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Botón de encendido */
+.power-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    background: transparent;
+    border: none;
+    color: var(--accent-off);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.15s ease;
+    padding: 20px;
+}
+
+.power-btn:hover {
+    transform: scale(1.05);
+}
+
+.power-btn:active {
+    transform: scale(0.97);
+}
+
+.power-btn.on {
+    color: var(--accent);
+}
+
+.power-icon {
+    width: 110px;
+    height: 110px;
+}
+
+.power-label {
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.power-btn.on .power-label {
+    color: var(--text);
+}
+
+/* Botón de configuración */
+.config-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.4s ease, border-color 0.2s ease;
+}
+
+.config-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.config-btn:hover .config-icon {
+    transform: rotate(90deg);
+}
+
+.config-icon {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.4s ease;
+}
+
+/* Panel de configuración */
+.config-panel {
+    position: fixed;
+    bottom: 84px;
+    right: 24px;
+    width: 300px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    z-index: 10;
+}
+
+.config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.config-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.config-close {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.config-close:hover {
+    color: var(--text);
+}
+
+.config-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.config-body label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.config-body label:first-of-type {
+    margin-top: 0;
+}
+
+.config-body input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.config-body input:focus {
+    border-color: var(--accent);
+}
+
+.save-btn {
+    margin-top: 18px;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.save-btn:hover {
+    background: #1e4e7e;
+}
+
+/* Controles de Video */
+.video-section {
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+}
+
+.device-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.device-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.device-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.device-name {
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.led-on {
+    background: #48bb78;
+    box-shadow: 0 0 6px rgba(72, 187, 120, 0.7);
+}
+
+.led-off {
+    background: var(--accent-off);
+    box-shadow: 0 0 6px rgba(197, 48, 48, 0.7);
+}
+
+.device-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.ctrl-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 10px 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.ctrl-btn:hover {
+    border-color: var(--accent);
+}
+
+.ctrl-btn:active {
+    transform: scale(0.96);
+}
+
+.arrow-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.on-btn {
+    color: var(--accent);
+}
+
+.on-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.off-btn {
+    color: var(--accent-off);
+}
+
+.off-btn:hover {
+    background: var(--accent-off);
+    color: #fff;
+}
+
+.up-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.down-btn:hover {
+    background: var(--accent-off);
+    color: #fff;
+}
+
+/* Selector de entrada de video */
+.input-selector {
+    display: flex;
+    gap: 6px;
+}
+
+.input-btn {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    padding: 7px 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.input-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.input-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* Fila de secciones en línea (Pantalla LED, Proyector, Tela) */
+.sections-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.sections-row .video-section {
+    flex: 1 1 220px;
+    max-width: 280px;
+    margin-bottom: 0;
+}
+
+.sections-row .device-card {
+    width: 100%;
+}
+
+/* Botón de acceso a la matriz de video */
+.matrix-section {
+    margin-top: 0;
+}
+
+.matrix-btn {
+    display: inline-flex;
+    width: auto;
+    min-width: 260px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    padding: 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.matrix-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.matrix-btn:active {
+    transform: scale(0.98);
+}
+
+.matrix-icon {
+    width: 26px;
+    height: 26px;
+}
